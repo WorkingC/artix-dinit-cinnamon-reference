@@ -19,5 +19,8 @@ sudo pacman -S noto-fonts noto-fonts-cjk noto-fonts-emoji noto-fonts-extra
 ```
 Automation
 ```
-sudo pacman -S xdotool wmctrl xclip sxhkd
+sudo pacman -S xdotool xclip sxhkd
+
+wget https://archive.archlinux.org/packages/w/wmctrl/wmctrl-1.07-6-x86_64.pkg.tar.zst
+sudo pacman -U wmctrl-1.07-6-x86_64.pkg.tar.zst
 ```
