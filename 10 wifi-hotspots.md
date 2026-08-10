@@ -12,7 +12,20 @@ This setting does not persist. We'll address that shortly.
 
 ## Create a wifi hotspot. 
 ```
-nmcli connection add type wifi ifname wlan0 con-name "MyHotspot" autoconnect no ssid "MyNetwork" band a password "mypassword"
+nmcli connection add \
+  type wifi \
+  ifname wlan0 \
+  con-name "My Hotspot" \
+  autoconnect no \
+  ssid "My Hotspot" \
+  802-11-wireless.mode ap \
+  802-11-wireless.band a \
+  802-11-wireless.channel 36 \
+  802-11-wireless-security.key-mgmt wpa-psk \
+  802-11-wireless-security.proto rsn \
+  802-11-wireless-security.pairwise ccmp \
+  802-11-wireless-security.group ccmp \
+  802-11-wireless-security.psk "password" \
 ```
 Once you verify your hotpsot works, we'll go to making it persistent. 
 
