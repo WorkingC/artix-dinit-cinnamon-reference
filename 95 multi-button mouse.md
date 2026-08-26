@@ -63,9 +63,6 @@ class=$(xdotool getactivewindow getwindowclassname)
 # ------------------------------------------------------------
 default_action() {
     case "$button" in
-     	btn8)   # Middle Click
-            xdotool key --clearmodifiers button2
-            ;;
         btn8)   # Backward / Page Down
             xdotool key --clearmodifiers 0xff56
             ;;
@@ -138,8 +135,6 @@ case "$class" in
     ;;
  	"XnViewMP")
   	case "$button" in
-  		btn8)   # /
-            xdotool key --clearmodifiers button2
         btn8)   # Backward / Page Down
             xdotool key --clearmodifiers 0xff56
             ;;
