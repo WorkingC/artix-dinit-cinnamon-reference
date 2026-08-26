@@ -20,6 +20,10 @@ sudo usermod -aG input $USER
 ```
 
 ## sxhkdrc and mouse-button.sh
+```
+/home/$user/.config/sxhkd/sxhkdrc
+/usr/local/bin/mouse-button.sh
+```
 
 ```
 # sxhkdrc
