@@ -18,8 +18,7 @@ command = /usr/bin/ratbagd
 # add yourself to the input group
 sudo usermod -aG input $USER
 ```
-
-
+First thing you'll want to do is one of two things. Either go back into Windows and use your Logitech software to set a default, on-board profile, or you set it up using Piper. 
 
 ## sxhkdrc and mouse-button.sh
 ```
