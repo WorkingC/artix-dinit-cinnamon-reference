@@ -54,8 +54,20 @@ On the third line, where you see button 1, that is my left mouse button. But in 
 ```
 
 ## sxhdrc for a single set of buttons
-I'm going to take this slow and guide you through setting up a basic profile of hotkeys in sxhkd before getting into the per-application setup. 
+I'm going to take this slow and guide you through setting up a basic profile of hotkeys in sxhkd before getting into the per-application setup. You saw my reference above from the keys in xev to what they are in Piper. Make another reference sheet, but this time it's what you want those event keys to reference:
+```
+# Browser Layout
+# button12 > space 
+# button6 > left
+# button7 > right
+# button8 > PgDn
+# button9 > PgUp
+# button10 > Screenshot
+# button11 > DoubleClick
+# button15 > kill sxhkd
+```
 
+Okay, now that I know what I want to do, I need to make a default sxhkd configuration.  
 ```
 sudo nano /home/$user/.config/sxhkd/sxhkdrc
 ```
@@ -88,35 +100,13 @@ Save it, then run a terminal.
 sxhkd
 ```
 
-Test your keys. Rather than what I use, set all of them to send numbers. Pop open a text editor and see what key does what, but most importantly, see that you're binding the right mouse buttons.
+Test your keys. Rather than what I use, set all of them to send numbers. Pop open a text editor and see what key does what, but most importantly, see that you're binding the right mouse buttons. 
 
 ## sxhkdrc and mouse-button.sh
 
 ```
 /home/$user/.config/sxhkd/sxhkdrc
 /usr/local/bin/mouse-button.sh
-```
-
-```
-# sxhkdrc
-button2
-	mouse-button.sh btn2
-button12
-	mouse-button.sh btn12
-button9
-	mouse-button.sh btn9
-button8
-	mouse-button.sh btn8
-button6
-	mouse-button.sh btn6
-button7
-	mouse-button.sh btn7
-button10
-	mouse-button.sh btn10
-button11
-	mouse-button.sh btn11
-button15
-	mouse-button.sh btn15
 ```
 
 ```
@@ -246,7 +236,38 @@ case "$class" in
 esac
 ```
 
+```
+# sxhkdrc
+button2
+	mouse-button.sh btn2
+button12
+	mouse-button.sh btn12
+button9
+	mouse-button.sh btn9
+button8
+	mouse-button.sh btn8
+button6
+	mouse-button.sh btn6
+button7
+	mouse-button.sh btn7
+button10
+	mouse-button.sh btn10
+button11
+	mouse-button.sh btn11
+button15
+	mouse-button.sh btn15
+```
+
 ## Getting your Mouse Profiles on Startup
+If you looked closely at the early Piper screenshot, you noticed that it said Profile 4. By default, the system returns Profile 0 when you log into your system. Make a simple .sh script - we'll use ratbagctl to set the mouse's active profile to 4, and then launch our sxhkd with the profile we setup. Note that I directly load the config with -c, this is a trick that comes up in game macros later. 
+```
+#!/bin/bash
+#mouse-startup.sh
+
+ratbagctl screaming-acouchy profile active set 4
+notify-send -t 750 "Mouse Profile Set"
+sxhkd -c /home/c/.config/sxhkd/sxhkdrc &
+notify-send -t 750 "sxhkd: Per Application Mouse Hotkeys Set"
 ```
 
 ## Reference
