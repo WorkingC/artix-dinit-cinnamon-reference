@@ -4,10 +4,7 @@
 ```
 sudo pacman -S libratbag piper xdotool sxhkd
 sudo pacman -S xorg-xev
-```
 
-## Setup
-```
 # create a dinit service
 sudo nano /etc/dinit.d/ratbagd
 
@@ -18,9 +15,83 @@ command = /usr/bin/ratbagd
 # add yourself to the input group
 sudo usermod -aG input $USER
 ```
-First thing you'll want to do is one of two things. Either go back into Windows and use your Logitech software to set a default, on-board profile, or you set it up using Piper. 
+
+## Piper and ratbagctl
+First, run:
+```
+ratbagctl list
+```
+
+This will give you the system-name for your mouse. For me, my mouse is listed as screaming-acouchy. 
+
+Now, you'll want to do is one of two things. Either go back into Windows and use your Logitech software to set a default, on-board profile, or you set it up using Piper. 
+
+![piper](https://github.com/WorkingC/artix-dinit-cinnamon-reference/blob/main/images/piper.png)
+
+When you set your mouse buttons up in the GUI, the name that sxhkd uses as trigger buttons will not match them. This is why we installed xorg-xev. 
+```
+xev -event button
+```
+
+Press your mouse buttons in the square and watch the terminal output. 
+```
+ButtonPress event, serial 25, synthetic NO, window 0x6600001,
+    root 0x3fc, subw 0x0, time 4828083, (106,103), root:(2116,1305),
+    state 0x10, button 1, same_screen YES
+```
+On the third line, where you see button 1, that is my left mouse button. But in that same output, button 12 correlates to Button 7 click in Piper's GUI. Yes, you're really going to have to manually map out each one of your mouse buttons to the event they send. Note that the button and number is not spaced. So here's mine, as an example. Once you've set your Piper profile up, keep the window up while you test your buttons in the xev window and make a reference in a text editor. 
+
+```
+# Piper Reference
+# button12 > Button 7 click
+# button6 > Wheel Left
+# button7 > Wheel Right
+# button8 > Backward
+# button9 > Forward
+# button10 > Button 5 click
+# button11 > Button 6 click
+# button15 > Button 10 click
+```
+
+## sxhdrc for a single set of buttons
+I'm going to take this slow and guide you through setting up a basic profile of hotkeys in sxhkd before getting into the per-application setup. 
+
+```
+sudo nano /home/$user/.config/sxhkd/sxhkdrc
+```
+Fill it out with a preferred setup of keys. The following is the setup I use for Internet browsers. 
+
+```
+button12
+	xdotool key space
+button9
+	xdotool key 0xff55
+button8
+	xdotool key 0xff56
+button6
+	xdotool key Left
+button7
+	xdotool key Right
+button10
+	xdotool keydown shift && sleep 0.1 && xdotool key Print && xdotool keyup shift
+button11
+	xdotool click -repeat 2 1
+button15
+	pkill sxhkd
+
+# Page Up = 0xff55
+# Page Down = 0xff56
+```
+
+Save it, then run a terminal.
+```
+sxhkd
+```
+
+Test your keys. Rather than what I use, set all of them to send numbers. Pop open a text editor and see what key does what, but most importantly, see that you're binding the right mouse buttons.
 
 ## sxhkdrc and mouse-button.sh
+
 ```
 /home/$user/.config/sxhkd/sxhkdrc
 /usr/local/bin/mouse-button.sh
@@ -173,6 +244,9 @@ case "$class" in
         default_action
         ;;
 esac
+```
+
+## Getting your Mouse Profiles on Startup
 ```
 
 ## Reference
