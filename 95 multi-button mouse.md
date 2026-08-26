@@ -19,6 +19,8 @@ command = /usr/bin/ratbagd
 sudo usermod -aG input $USER
 ```
 
+
+
 ## sxhkdrc and mouse-button.sh
 ```
 /home/$user/.config/sxhkd/sxhkdrc
@@ -178,3 +180,8 @@ case "$class" in
         ;;
 esac
 ```
+
+## Reference
+https://linuxcommandlibrary.com/man/xdotool
+
+https://gitlab.com/nokun/gestures/-/wikis/xdotool-list-of-key-codes
