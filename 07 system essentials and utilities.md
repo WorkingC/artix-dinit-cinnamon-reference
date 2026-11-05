@@ -3,7 +3,7 @@ These are going to be written out as one-liners you can copy and paste into the 
 
 Media Essentials
 ```
-sudo pacman -S mpv yt-dlp ffmpeg4.4 ffmpegthumbnailer
+sudo pacman -S mpv ffmpeg4.4 ffmpegthumbnailer 
 ```
 File compression management
 ```
@@ -24,3 +24,18 @@ sudo pacman -S xdotool xclip sxhkd
 wget https://archive.archlinux.org/packages/w/wmctrl/wmctrl-1.07-6-x86_64.pkg.tar.zst
 sudo pacman -U wmctrl-1.07-6-x86_64.pkg.tar.zst
 ```
+
+## Other Useful Utilities
+yt-dlp
+```
+# Then download the nightly binary:
+curl -L https://github.com/yt-dlp/yt-dlp-nightly-builds/releases/latest/download/yt-dlp -o yt-dlp
+chmod +x yt-dlp
+sudo mv yt-dlp /usr/local/bin/
+
+# To update the nightly
+sudo yt-dlp --update-to nightly
+```
+playerctl, for command line player control
+```
+sudo pacman -S mpv-mpris playerctl
